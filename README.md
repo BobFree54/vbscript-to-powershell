@@ -28,7 +28,7 @@ This project is driven by community collaboration rather than professional recog
 |---|---|
 | `WScript.Echo "Hello"` | `Write-Output "Hello"` |
 | `ExecQuery("SELECT * FROM Win32_Process")` | `Get-CimInstance -ClassName Win32_Process` |
-| `Set objWMIService = GetObject("winmgmts:\\\\.root\\cimv2")` | `Get-CimInstance -Namespace root/cimv2 -ClassName ...` |
+| `Set objWMIService = GetObject("winmgmts:")` | `Get-CimInstance -Namespace root/cimv2 -ClassName ...` |
 | `For Each obj In collection` | `foreach ($obj in $collection)` |
 | `WScript.Arguments` | `$args` or a formal `param()` block |
 | `CreateObject("Scripting.FileSystemObject")` | Use .NET classes or cmdlets such as `Get-Content`, `Set-Content`, and `Copy-Item` |
@@ -40,7 +40,7 @@ Mappings must account for context. VBScript and PowerShell are different languag
 **VBScript**
 
 ```vb
-Set objWMIService = GetObject("winmgmts:\\\\.root\\cimv2")
+Set objWMIService = GetObject("winmgmts:")
 Set colProcesses = objWMIService.ExecQuery("SELECT * FROM Win32_Process")
 
 For Each objProcess in colProcesses
